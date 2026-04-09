@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhanush Bathineni — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #1e1e2e;
+    --accent: #4fffb0;
+    --accent2: #7c6bff;
+    --accent3: #ff6b6b;
+    --text: #e8e8f0;
+    --muted: #6b6b85;
+    --highlight: #2a2a3d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: .6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+  }
+  .orb1 { width: 600px; height: 600px; background: rgba(124,107,255,0.12); right: -100px; top: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(79,255,176,0.08); left: 30%; bottom: -50px; }
+
+  .hero-left { position: relative; z-index: 1; }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    display: block;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .hero-title {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: #9898b0;
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #0a0a0f;
+    padding: 0.85rem 1.8rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover { background: #3de8a0; transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.85rem 1.8rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    min-width: 220px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideIn 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .stat-card:nth-child(2)::after { background: var(--accent2); }
+  .stat-card:nth-child(3)::after { background: var(--accent3); }
+
+  .stat-card:nth-child(1) { animation-delay: 0.2s; }
+  .stat-card:nth-child(2) { animation-delay: 0.35s; }
+  .stat-card:nth-child(3) { animation-delay: 0.5s; }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--surface); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-group:hover {
+    border-color: var(--accent2);
+    transform: translateY(-3px);
+  }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--highlight);
+    color: var(--text);
+    border: 1px solid var(--border);
+    letter-spacing: 0.02em;
+  }
+
+  .tag.hot {
+    border-color: rgba(79,255,176,0.3);
+    color: var(--accent);
+    background: rgba(79,255,176,0.05);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+
+  .exp-timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .exp-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    padding-left: 2rem;
+  }
+
+  .exp-dot {
+    position: absolute;
+    left: -2.45rem;
+    top: 0.4rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(79,255,176,0.2);
+  }
+
+  .exp-item:nth-child(2) .exp-dot { background: var(--accent2); box-shadow: 0 0 0 3px rgba(124,107,255,0.2); }
+  .exp-item:nth-child(3) .exp-dot { background: var(--muted); box-shadow: none; }
+
+  .exp-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .exp-company {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--text);
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .exp-role {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    letter-spacing: 0.01em;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.92rem;
+    color: #9898b0;
+    line-height: 1.7;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-size: 1rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--surface); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { border-color: rgba(124,107,255,0.3); transform: translateY(-4px); }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.55rem;
+    background: rgba(124,107,255,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(124,107,255,0.2);
+    letter-spacing: 0.04em;
+  }
+
+  .project-desc {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .project-desc li {
+    font-size: 0.87rem;
+    color: #9898b0;
+    line-height: 1.65;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .project-desc li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(79,255,176,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .edu-degree {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-school {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .edu-detail {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent2); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-right { justify-content: flex-start; margin-top: 2.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DB</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">Dhanush<br><em>Bathineni</em></h1>
+    <p class="hero-title">Java Full Stack Developer · Software Engineer</p>
+    <p class="hero-desc">
+      Architecting scalable backend systems and microservices with Java and Spring Boot. 
+      Passionate about event-driven systems, cloud-native development, and AI-powered platforms.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:dhanushbathineni@gmail.com" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in Touch
+      </a>
+      <a href="https://www.linkedin.com/in/dhanush-bathineni-569473149/" target="_blank" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--accent)">3+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--accent2)">5+</div>
+        <div class="stat-label">Projects Shipped</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--accent3)">20+</div>
+        <div class="stat-label">Technologies Mastered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid reveal">
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Languages
+      </div>
+      <div class="skill-tags">
+        <span class="tag hot">Java 8/11/17</span>
+        <span class="tag hot">Python</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Backend
+      </div>
+      <div class="skill-tags">
+        <span class="tag hot">Spring Boot</span>
+        <span class="tag hot">Microservices</span>
+        <span class="tag">Spring MVC</span>
+        <span class="tag">Spring Security</span>
+        <span class="tag">Spring Batch</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">JPA/Hibernate</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Frontend
+      </div>
+      <div class="skill-tags">
+        <span class="tag hot">React.js</span>
+        <span class="tag">Redux</span>
+        <span class="tag">HTML5/CSS3</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">jQuery</span>
+        <span class="tag">Bootstrap</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Databases
+      </div>
+      <div class="skill-tags">
+        <span class="tag hot">PostgreSQL</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Cassandra</span>
+        <span class="tag">Oracle</span>
+        <span class="tag">Redis</span>
+        <span class="tag">Elasticsearch</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        Cloud & DevOps
+      </div>
+      <div class="skill-tags">
+        <span class="tag hot">AWS</span>
+        <span class="tag hot">Docker</span>
+        <span class="tag hot">Kubernetes</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">GitHub Actions</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Event Streaming & ML
+      </div>
+      <div class="skill-tags">
+        <span class="tag hot">Apache Kafka</span>
+        <span class="tag">Apache Spark</span>
+        <span class="tag">LSTM</span>
+        <span class="tag">Prophet</span>
+        <span class="tag">SARIMA/ARIMA</span>
+        <span class="tag">OAuth2/JWT</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Professional Experience</h2>
+
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-meta">
+        <span class="exp-company">Kurma AI</span>
+        <span class="exp-date">Jan 2024 — Present</span>
+      </div>
+      <div class="exp-role">Software Engineer — Backend Systems · Chicago, IL</div>
+      <ul class="exp-bullets">
+        <li>Architected backend services and RESTful APIs powering AI-driven applications, giving end users real-time access to domain-specific insights at scale.</li>
+        <li>Engineered data ingestion pipelines to process, normalize, and index large volumes of structured and unstructured documents into vector databases, measurably cutting retrieval latency.</li>
+        <li>Tuned API performance using JMeter load testing, strategic caching layers, and latency profiling under high-concurrency conditions — reducing average response time by several hundred milliseconds.</li>
+        <li>Designed event-driven data pipelines using Apache Kafka for real-time streaming of AI inference results, improving responsiveness and decoupling backend service dependencies.</li>
+        <li>Leveraged Apache Spark for distributed processing of large-scale document datasets, accelerating batch transformation and feature extraction for AI model training pipelines.</li>
+        <li>Containerized backend services with Docker and maintained CI/CD pipelines for repeatable, environment-consistent deployments.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-meta">
+        <span class="exp-company">Wipro Limited</span>
+        <span class="exp-date">Sep 2021 — Feb 2023</span>
+      </div>
+      <div class="exp-role">Java Developer — Client: Lloyds Banking Group</div>
+      <ul class="exp-bullets">
+        <li>Re-architected legacy banking modules into Spring Boot microservices, enabling independent scaling and modular deployment per business domain.</li>
+        <li>Delivered RESTful APIs with Spring MVC and Swagger documentation supporting high-volume account management, transaction processing, and payment services — thousands of transactions per day with minimal latency.</li>
+        <li>Introduced event-driven communication via Apache Kafka, decoupling services and enabling real-time transaction updates across the platform.</li>
+        <li>Authored Spring Batch workflows for scheduled reconciliation and reporting, replacing fragile manual processes with auditable automated pipelines.</li>
+        <li>Containerized applications with Docker and automated build-and-release pipelines using Jenkins, significantly reducing deployment time and manual effort.</li>
+        <li>Expanded unit and integration test coverage with JUnit 5 and Mockito; led root-cause investigations on production incidents to prevent recurrence.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-meta">
+        <span class="exp-company">Intellipaat Software Solutions</span>
+        <span class="exp-date">Feb 2021 — Jul 2021</span>
+      </div>
+      <div class="exp-role">Technical Consultant Intern</div>
+      <ul class="exp-bullets">
+        <li>Guided learners through Java backend fundamentals — OOP design, REST API construction, and PostgreSQL integration — using hands-on labs and Docker containers.</li>
+        <li>Illustrated API design patterns and SQL operations with working examples, enabling trainees to ship functional backend applications from the ground up.</li>
+        <li>Diagnosed and resolved application and database defects in student projects, improving both performance and correctness of submitted work.</li>
+        <li>Produced clear technical documentation condensing complex backend concepts into accessible reference material for self-paced study.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2 class="section-title">Selected Projects</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01 / 04</div>
+      <h3 class="project-title">AI-Driven GitHub Issue Forecasting Platform</h3>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">LSTM</span>
+        <span class="stack-tag">Prophet</span>
+        <span class="stack-tag">SARIMA</span>
+        <span class="stack-tag">Elasticsearch</span>
+        <span class="stack-tag">Docker</span>
+        <span class="stack-tag">GCP</span>
+      </div>
+      <ul class="project-desc">
+        <li>Identified volatility and backlog risk in GitHub issue inflow; designed forecasting models (LSTM, Prophet, SARIMA) to predict future issue volume.</li>
+        <li>Reduced forecast error by 18–25% MAE compared to naive baselines, improving planning accuracy for issue triage.</li>
+        <li>Deployed containerized microservices on GCP Cloud Run, enabling automated retraining and scalable inference.</li>
+        <li>Implemented semantic issue retrieval using vector embeddings, reducing time to identify relevant historical issues for triage and root-cause analysis.</li>
+      </ul>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02 / 04</div>
+      <h3 class="project-title">Chicago Traffic Crash ETL & Analytics Pipeline</h3>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">SQL</span>
+        <span class="stack-tag">ARIMA</span>
+        <span class="stack-tag">Tableau</span>
+      </div>
+      <ul class="project-desc">
+        <li>Developed end-to-end ETL pipeline processing 1.5M+ crash records — normalization, deduplication, and feature engineering.</li>
+        <li>Designed relational schemas optimized for analytical queries and BI consumption.</li>
+        <li>Applied ARIMA-based forecasting to predict location-wise crash trends and seasonal patterns.</li>
+        <li>Identified high-risk crash zones and seasonal spikes to support data-driven traffic safety planning via Tableau dashboards.</li>
+      </ul>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03 / 04</div>
+      <h3 class="project-title">Distributed Blockchain Transaction System</h3>
+      <div class="project-stack">
+        <span class="stack-tag">Java</span>
+        <span class="stack-tag">BLAKE3</span>
+        <span class="stack-tag">Java RMI</span>
+        <span class="stack-tag">Distributed Systems</span>
+      </div>
+      <ul class="project-desc">
+        <li>Conceived and built a Java-based distributed system simulating decentralized ledger functionality with end-to-end secure transaction processing.</li>
+        <li>Applied BLAKE3 cryptographic hashing to guarantee data integrity and protect block generation against tampering.</li>
+        <li>Crafted validation logic for transaction verification and block creation, coordinating state coherently across multiple distributed nodes.</li>
+        <li>Established inter-node communication via Java RMI to synchronize data exchange and uphold global system consistency.</li>
+      </ul>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">04 / 04</div>
+      <h3 class="project-title">Job Application Automation Bot</h3>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Streamlit</span>
+        <span class="stack-tag">Playwright</span>
+        <span class="stack-tag">Ollama / LLM</span>
+        <span class="stack-tag">SQLite</span>
+        <span class="stack-tag">Multi-Agent</span>
+      </div>
+      <ul class="project-desc">
+        <li>Built a multi-agent system automating the full job search pipeline — scraping listings across LinkedIn, Indeed, Glassdoor, Wellfound, and Google Jobs into a local SQLite database.</li>
+        <li>Assessor agent scores resume fit (0–100) against job descriptions using a local LLM, surfacing missing keywords, weak bullets, and ATS formatting issues.</li>
+        <li>Composer agent rewrites and tailors the resume per role (ATS-optimised DOCX), while a Form Filler agent pre-fills real application pages via Playwright — pausing for human review before any submission.</li>
+        <li>Orchestrated all four agents through a Streamlit dashboard with anti-bot mitigations: stealth mode, randomised delays, CAPTCHA pause gates, and exponential backoff.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid reveal">
+
+    <div class="edu-card">
+      <div class="edu-degree">Master of Science, Computer Science</div>
+      <div class="edu-school">Illinois Institute<br>of Technology</div>
+      <div class="edu-detail">Aug 2023 – May 2025 · Chicago, IL</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor of Technology, Computer Science</div>
+      <div class="edu-school">Lovely Professional<br>University</div>
+      <div class="edu-detail">Aug 2017 – Jul 2021 · Jalandhar, India</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center">Let's Connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="contact-desc">
+      Open to full-time roles, contract work, and interesting collaborations. 
+      If you're building something ambitious, I'd love to hear about it.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:dhanushbathineni@gmail.com" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        dhanushbathineni@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/dhanush-bathineni-569473149/" target="_blank" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:3125455492" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.93h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.5a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 18z"/></svg>
+        (312) 545-5492
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-text">© 2025 Dhanush Bathineni</span>
+  <span class="footer-text">Chicago, IL</span>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = '0s';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children of skills grid
+  document.querySelectorAll('.skill-group').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.07}s, transform 0.5s ease ${i * 0.07}s`;
+  });
+
+  const skillsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.skill-group').forEach(el => {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+        skillsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.1 });
+
+  skillsObserver.observe(document.getElementById('skills'));
+</script>
+</body>
+</html>
